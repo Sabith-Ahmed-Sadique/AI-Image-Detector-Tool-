@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink text-neutral-200 antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 50% -10%, rgba(201, 162, 39, 0.1), transparent 60%),
+      radial-gradient(900px 500px at 100% 100%, rgba(201, 162, 39, 0.05), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(201, 162, 39, 0.35);
+    color: #fff;
+  }
+
+  /* Thin, on-brand scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a2a transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  /* Reusable shimmer skeleton — driven by the keyframes in tailwind.config.ts */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+    background: #1a1a1a;
+  }
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(201, 162, 39, 0.08) 40%,
+      rgba(201, 162, 39, 0.22) 50%,
+      rgba(201, 162, 39, 0.08) 60%,
+      transparent 80%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.2s linear infinite;
+  }
+
+  /* Text with a moving gold sheen — used on the heading accent */
+  .text-shimmer {
+    background: linear-gradient(
+      110deg,
+      #c9a227 20%,
+      #f5edcc 40%,
+      #ffffff 50%,
+      #f5edcc 60%,
+      #c9a227 80%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 3.5s linear infinite;
+  }
+}
+
+/* Keyframes are also declared in tailwind.config.ts for the `animate-shimmer`
+   utility; duplicated here so the `.shimmer` / `.text-shimmer` component
+   classes work even if utilities are purged. */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
